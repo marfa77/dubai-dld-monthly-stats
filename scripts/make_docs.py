@@ -9,13 +9,17 @@ areas = sorted({r["area"] for r in rows if r["area"] != "ALL"})
 tot = {r["month"]: r for r in rows if r["area"] == "ALL" and r["property_type"] == "ALL"}
 tx = sum(int(tot[m]["transactions"]) for m in months)
 built = dt.date.today().isoformat()
-v = dict(months=len(months), start=months[0], end=months[-1], areas=len(areas), tx=tx, built=built)
+MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+range_label = f"{MONTHS[int(months[0][5:7])-1]}–{MONTHS[int(months[-1][5:7])-1]}"
+version = "1.0.2"
+CONCEPT_DOI = "10.5281/zenodo.23322282"
+v = dict(months=len(months), start=months[0], end=months[-1], areas=len(areas), tx=tx, built=built, range_label=range_label, version=version)
 open(f"{R}/README.md", "w").write(open(f"{R}/README.template.md").read().format(**v))
 last = months[-1]
 top = sorted([r for r in rows if r["month"] == last and r["area"] != "ALL" and r["property_type"] == "ALL"], key=lambda r: -int(r["transactions"]))[:15]
-desc = f"Monthly aggregates of Dubai Land Department registered property sales, 2026 year-to-date (Jan–Aug), {v["start"]} to {v["end"]}: count, median price AED, median AED/sqft and off-plan share by area and property type."
+desc = f"Monthly aggregates of Dubai Land Department registered property sales, 2026 year-to-date ({range_label}), {v['start']} to {v['end']}: count, median price AED, median AED/sqft and off-plan share by area and property type."
 ld = {"@context": "https://schema.org", "@type": "Dataset", "name": "Dubai DLD monthly sales statistics", "description": desc,
-      "url": URL, "sameAs": "https://github.com/marfa77/dubai-dld-monthly-stats", "license": "https://creativecommons.org/licenses/by/4.0/",
+      "url": URL, "sameAs": ["https://github.com/marfa77/dubai-dld-monthly-stats", f"https://doi.org/{CONCEPT_DOI}"], "identifier": f"https://doi.org/{CONCEPT_DOI}", "license": "https://creativecommons.org/licenses/by/4.0/",
       "creator": {"@type": "Organization", "name": "UAE Property", "url": "https://uaeproperty.vip"},
       "isBasedOn": "https://dubailand.gov.ae/en/open-data/real-estate-data/", "temporalCoverage": f"{v['start']}/{v['end']}",
       "spatialCoverage": {"@type": "Place", "name": "Dubai, United Arab Emirates"}, "dateModified": built,
@@ -34,7 +38,7 @@ html = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name
 <p><a href="https://raw.githubusercontent.com/marfa77/dubai-dld-monthly-stats/main/data/dld_monthly_sales.csv">CSV</a> · <a href="https://raw.githubusercontent.com/marfa77/dubai-dld-monthly-stats/main/data/dld_monthly_sales.json">JSON</a> · <a href="https://github.com/marfa77/dubai-dld-monthly-stats">GitHub</a></p>
 <h2>Sales per month (Dubai)</h2><canvas id="c1"></canvas><h2>Median AED/sqft and off-plan share</h2><canvas id="c2"></canvas>
 <h2>Top areas by sales, {last}</h2><table><tr><th>Area</th><th>Sales</th><th>Median AED</th><th>Median AED/sqft</th><th>Off-plan</th></tr>{trs}</table>
-<p>Have a specific broker offer? <a href="https://uaeproperty.vip">Check a listing vs DLD sold prices</a> — first full DLD report free, then USD 1 per extra check or 5 checks for USD 5.</p>
+<p>Have a specific broker offer? See the <a href="https://www.uaeproperty.vip/blog/dubai-property-comparison-tool-dld">Dubai property comparison guide (DLD sold prices vs asking prices)</a>.</p>
 <p><small>Data: CC BY 4.0, attribution: Dubai Land Department / Dubai Government. Code: MIT. Built {built}.</small></p>
 <script>const s={json.dumps(series)};
 new Chart(c1,{{type:'bar',data:{{labels:s.labels,datasets:[{{label:'Sales transactions',data:s.n}}]}}}});
@@ -68,6 +72,6 @@ configs:
 
 **Pipeline & updates:** https://github.com/marfa77/dubai-dld-monthly-stats
 
-**Citation:** UAE Property (2026). dubai-dld-monthly-stats (v1.0.0) [Data set]. https://uaeproperty.vip
+**Citation:** UAE Property (2026). dubai-dld-monthly-stats (v1.0.2) [Data set]. https://doi.org/10.5281/zenodo.23322282
 """)
 print(v)

@@ -12,7 +12,7 @@ Install: `pip install dubai-dld-monthly-stats`
 
 Monthly aggregates of **registered property sales** in Dubai, built from the
 [Dubai Land Department (DLD) open data](https://dubailand.gov.ae/en/open-data/real-estate-data/)
-transactions feed. Covers **2026 year-to-date (Jan–Aug) ({start} – {end}), {months} complete months**, **{areas} areas**, **{tx:,} sales transactions**.
+transactions feed. Covers **2026 year-to-date ({range_label}) ({start} – {end}), {months} complete months**, **{areas} areas**, **{tx:,} sales transactions**.
 
 For each month × area × property type: transaction count, median price (AED), median AED/sqft,
 and off-plan vs ready share.
@@ -51,7 +51,8 @@ Reproduce: `python3 scripts/fetch_and_aggregate.py --start {start} --end {end} &
 ## Check a specific listing
 
 Aggregates tell you the market; they don't tell you whether *one* broker offer is fair. To
-[check a listing vs DLD sold prices](https://uaeproperty.vip) use UAE Property — first full DLD report free, then USD 1 per extra check or 5 checks for USD 5.
+compare a specific broker ask with DLD registered sold prices, see UAE Property's
+[Dubai property comparison guide (DLD sold prices vs asking prices)](https://www.uaeproperty.vip/blog/dubai-property-comparison-tool-dld).
 
 ## Source & licence
 
@@ -63,4 +64,4 @@ Aggregates tell you the market; they don't tell you whether *one* broker offer i
 
 ## Citation
 
-See [`CITATION.cff`](CITATION.cff). UAE Property (2026). *dubai-dld-monthly-stats* (v1.0.0) [Data set]. https://github.com/marfa77/dubai-dld-monthly-stats
+See [`CITATION.cff`](CITATION.cff). UAE Property (2026). *dubai-dld-monthly-stats* (v{version}) [Data set]. https://github.com/marfa77/dubai-dld-monthly-stats

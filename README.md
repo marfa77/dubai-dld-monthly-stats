@@ -12,7 +12,7 @@ Install: `pip install dubai-dld-monthly-stats`
 
 Monthly aggregates of **registered property sales** in Dubai, built from the
 [Dubai Land Department (DLD) open data](https://dubailand.gov.ae/en/open-data/real-estate-data/)
-transactions feed. Covers **2026 year-to-date (Jan–Aug) (2026-01 – 2026-08), 8 complete months**, **247 areas**, **112,220 sales transactions**.
+transactions feed. Covers **2026 year-to-date (Jan–Nov) (2026-01 – 2026-11), 11 complete months**, **255 areas**, **145,918 sales transactions**.
 
 For each month × area × property type: transaction count, median price (AED), median AED/sqft,
 and off-plan vs ready share.
@@ -46,7 +46,7 @@ Try it on Hugging Face Spaces: [dubai-property-prices](https://huggingface.co/sp
    Zero-value rows count towards `transactions` but are excluded from medians; rows with no area are excluded from AED/sqft.
 4. Medians (not means) are used to limit the effect of bulk/portfolio deals. Small cells (few transactions) are noisy — check `transactions` before comparing.
 
-Reproduce: `python3 scripts/fetch_and_aggregate.py --start 2026-01 --end 2026-08 && python3 scripts/make_docs.py`
+Reproduce: `python3 scripts/fetch_and_aggregate.py --start 2026-01 --end 2026-11 && python3 scripts/make_docs.py`
 
 ## Check a specific listing
 
@@ -56,7 +56,7 @@ compare a specific broker ask with DLD registered sold prices, see UAE Property'
 
 ## Source & licence
 
-- **Source:** Dubai Land Department, Open Data – Real Estate Transactions (accessed 2026-10-12). Also published via Dubai Pulse / Dubai Data (`dld_transactions-open`).
+- **Source:** Dubai Land Department, Open Data – Real Estate Transactions (accessed 2026-12-10). Also published via Dubai Pulse / Dubai Data (`dld_transactions-open`).
 - DLD open data is published as Dubai Government open data under the Dubai Data Law (Law No. 26 of 2015) open-data terms, which allow use, copying, redistribution and derivative works, including commercially, with **attribution to the Dubai Government / Dubai Land Department**, without implying official endorsement, and without misleading use. This repository redistributes **aggregates only**, not raw records.
 - This dataset is **not an official DLD product** and is not endorsed by DLD or the Dubai Government; no endorsement is implied.
 - **Attribution:** Dubai Land Department / Dubai Government.
@@ -64,4 +64,4 @@ compare a specific broker ask with DLD registered sold prices, see UAE Property'
 
 ## Citation
 
-See [`CITATION.cff`](CITATION.cff). UAE Property (2026). *dubai-dld-monthly-stats* (v1.0.0) [Data set]. https://github.com/marfa77/dubai-dld-monthly-stats
+See [`CITATION.cff`](CITATION.cff). UAE Property (2026). *dubai-dld-monthly-stats* (v1.0.2) [Data set]. https://github.com/marfa77/dubai-dld-monthly-stats
