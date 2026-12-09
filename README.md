@@ -51,7 +51,8 @@ Reproduce: `python3 scripts/fetch_and_aggregate.py --start 2026-01 --end 2026-08
 ## Check a specific listing
 
 Aggregates tell you the market; they don't tell you whether *one* broker offer is fair. To
-[check a listing vs DLD sold prices](https://uaeproperty.vip) use UAE Property — first full DLD report free, then USD 1 per extra check or 5 checks for USD 5.
+compare a specific broker ask with DLD registered sold prices, see UAE Property's
+[Dubai property comparison guide (DLD sold prices vs asking prices)](https://www.uaeproperty.vip/blog/dubai-property-comparison-tool-dld).
 
 ## Source & licence
 
